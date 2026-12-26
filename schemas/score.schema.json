@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutscore.local/schemas/score.schema.json",
+  "title": "个人剪谱（只保存长期选择）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "name", "selection"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "catalog_version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+$"},
+    "name": {"type": "string", "pattern": "^[^\\s](?:.*[^\\s])?$", "maxLength": 80},
+    "base_preset": {"type": "string", "pattern": "^F[0-9]{3,}$"},
+    "selection": {"$ref": "#/$defs/selection"},
+    "rules": {"type": "array", "items": {"type": "string", "pattern": "\\S"}}
+  },
+  "$defs": {
+    "choice": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode", "id"],
+          "properties": {
+            "mode": {"const": "fixed"},
+            "id": {"type": "string", "pattern": "^[A-Z]+[0-9]{3,}$"},
+            "params": {"type": "object", "additionalProperties": {"type": "number"}}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode"],
+          "properties": {"mode": {"enum": ["auto", "off"]}}
+        }
+      ]
+    },
+    "selection": {
+      "description": "省略用途即继承；auto 允许不用；off 禁用；fixed 只引用产品 ID。",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "caption": {"$ref": "#/$defs/choice"},
+        "emphasis": {"$ref": "#/$defs/choice"},
+        "emphasis_in": {"$ref": "#/$defs/choice"},
+        "title_in": {"$ref": "#/$defs/choice"},
+        "title_out": {"$ref": "#/$defs/choice"},
+        "font": {"$ref": "#/$defs/choice"},
+        "transition": {"$ref": "#/$defs/choice"},
+        "focus": {"$ref": "#/$defs/choice"},
+        "effect": {"$ref": "#/$defs/choice"},
+        "filter": {"$ref": "#/$defs/choice"},
+        "sticker": {"$ref": "#/$defs/choice"}
+      }
+    }
+  }
+}

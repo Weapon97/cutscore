@@ -1,0 +1,417 @@
+{
+  "name": "潮生 · 三项渐变实测",
+  "fps": 30,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": "16:9"
+  },
+  "cover": "media/sail.png",
+  "tracks": [
+    {
+      "name": "原画 · 红帆",
+      "clips": [
+        {
+          "file": "media/sail.png",
+          "duration": "510f"
+        }
+      ]
+    },
+    {
+      "name": "原生特效 · 单变量",
+      "clips": [
+        {
+          "gap": "30f"
+        },
+        {
+          "name": "放大镜大小",
+          "effect": "放大镜",
+          "duration": "150f",
+          "effect_keyframes": [
+            {
+              "t": 0.10067114093959731,
+              "size": 0.08,
+              "x": 0.72,
+              "y": 0.53,
+              "intensity": 1
+            },
+            {
+              "t": 0.40268456375838924,
+              "size": 0.35
+            },
+            {
+              "t": 0.5973154362416108,
+              "size": 0.35
+            },
+            {
+              "t": 0.8993288590604027,
+              "size": 0.08
+            }
+          ]
+        },
+        {
+          "name": "放大镜强度",
+          "effect": "放大镜",
+          "duration": "150f",
+          "effect_keyframes": [
+            {
+              "t": 0.10067114093959731,
+              "intensity": 0,
+              "x": 0.72,
+              "y": 0.53,
+              "size": 0.32
+            },
+            {
+              "t": 0.40268456375838924,
+              "intensity": 1
+            },
+            {
+              "t": 0.5973154362416108,
+              "intensity": 1
+            },
+            {
+              "t": 0.8993288590604027,
+              "intensity": 0
+            }
+          ]
+        },
+        {
+          "name": "画面模糊",
+          "effect": "模糊",
+          "duration": "150f",
+          "effect_keyframes": [
+            {
+              "t": 0.10067114093959731,
+              "blur": 0
+            },
+            {
+              "t": 0.40268456375838924,
+              "blur": 1
+            },
+            {
+              "t": 0.5973154362416108,
+              "blur": 1
+            },
+            {
+              "t": 0.8993288590604027,
+              "blur": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "测试标注",
+      "clips": [
+        {
+          "text": "潮生    /    原画对照",
+          "duration": "30f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜大小    /    8% → 35%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜大小    /    35%",
+          "duration": "30f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜大小    /    35% → 8%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜强度    /    0% → 100%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜强度    /    100%",
+          "duration": "30f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "放大镜强度    /    100% → 0%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "画面模糊    /    0% → 100%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "画面模糊    /    100%",
+          "duration": "30f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "画面模糊    /    100% → 0%",
+          "duration": "60f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        },
+        {
+          "text": "潮生    /    原画对照",
+          "duration": "30f",
+          "style": {
+            "font_size": 6,
+            "alignment": "center",
+            "text_color": "#FFFAED",
+            "bold_width": 0.006,
+            "letter_spacing": 0.025,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.94,
+              "round_radius": 0.14,
+              "width": 0.28,
+              "height": 0.23
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.795
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

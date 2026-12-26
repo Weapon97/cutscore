@@ -1,0 +1,866 @@
+{
+  "name": "潮生 · 逐光版",
+  "fps": 30,
+  "canvas": {"width": 1920, "height": 1080, "ratio": "16:9"},
+  "cover": "media/dawn.png",
+  "tracks": [
+    {
+      "name": "镜头",
+      "clips": [
+        {
+          "name": "01 潮线",
+          "file": "media/wake.mp4",
+          "in": 0.1,
+          "duration": "24f",
+          "markers": [{"at": 0.1, "name": "浪起", "color": "CYAN"}]
+        },
+        {
+          "name": "02 破浪",
+          "file": "media/bow.mp4",
+          "in": 0.1,
+          "duration": 1.2,
+          "edit": {"speed": 1.5},
+          "markers": [{"at": 0.55, "duration": 0.3, "name": "船首扬起", "color": "ORANGE"}]
+        },
+        {
+          "name": "03 日出",
+          "file": "media/dawn.png",
+          "duration": "102f",
+          "edit": {
+            "clip": {"scale": {"x": 1.06, "y": 1.06}},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 1.06},
+                  {"time_us": 720000, "value": 1.032},
+                  {"time_us": 3300000, "value": 1.008}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 1.06},
+                  {"time_us": 720000, "value": 1.032},
+                  {"time_us": 3300000, "value": 1.008}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "特效 · 日轮刻线",
+      "clips": [
+        {
+          "name": "日轮刻线",
+          "file": "media/fx-03-sunprint.png",
+          "at": "48f",
+          "duration": "102f",
+          "edit": {
+            "clip": {"transform": {"x": 0.664, "y": 0.15}, "scale": {"x": 0.73, "y": 0.73}, "rotation": -10},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.73},
+                  {"time_us": 166667, "value": 0.92},
+                  {"time_us": 433333, "value": 1.078},
+                  {"time_us": 766667, "value": 1.034},
+                  {"time_us": 3366667, "value": 1.009}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.73},
+                  {"time_us": 166667, "value": 0.92},
+                  {"time_us": 433333, "value": 1.078},
+                  {"time_us": 766667, "value": 1.034},
+                  {"time_us": 3366667, "value": 1.009}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -10}, {"time_us": 533333, "value": -2.3}, {"time_us": 3366667, "value": 5.2}],
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.664},
+                  {"time_us": 733333, "value": 0.646},
+                  {"time_us": 3366667, "value": 0.631}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.15},
+                  {"time_us": 733333, "value": 0.146},
+                  {"time_us": 3366667, "value": 0.143}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "飞鸟",
+      "clips": [
+        {
+          "file": "media/swifts.png",
+          "at": "48f",
+          "duration": "102f",
+          "edit": {
+            "clip": {"transform": {"x": -0.09, "y": 0}},
+            "keyframes": {
+              "transform": {
+                "x": [{"time_us": 0, "value": -0.09}, {"time_us": 3300000, "value": 0.4}],
+                "y": [
+                  {"time_us": 0, "value": 0},
+                  {"time_us": 1600000, "value": 0.14},
+                  {"time_us": 3300000, "value": 0.19}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -4}, {"time_us": 1700000, "value": 3}, {"time_us": 3300000, "value": -2}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "特效 · 涌浪与日光",
+      "clips": [
+        {
+          "name": "白浪掠镜",
+          "file": "media/fx-01-spindrift.png",
+          "at": "13f",
+          "duration": "21f",
+          "edit": {
+            "clip": {"transform": {"x": 0, "y": -2.35}, "rotation": 3},
+            "keyframes": {
+              "transform": {
+                "y": [
+                  {"time_us": 0, "value": -2.35},
+                  {"time_us": 166667, "value": -1.52},
+                  {"time_us": 266667, "value": -0.9},
+                  {"time_us": 366667, "value": 0.03},
+                  {"time_us": 466667, "value": 1.05},
+                  {"time_us": 566667, "value": 1.65},
+                  {"time_us": 666667, "value": 2.22}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": 3}, {"time_us": 366667, "value": -1}, {"time_us": 666667, "value": -5}]
+            }
+          }
+        },
+        {
+          "name": "日光漫入",
+          "file": "media/fx-02-bloom.png",
+          "at": "39f",
+          "duration": "24f",
+          "edit": {
+            "clip": {"transform": {"x": 0.57, "y": 0.49}, "scale": {"x": 0.012, "y": 0.012}},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.012},
+                  {"time_us": 133333, "value": 0.28},
+                  {"time_us": 200000, "value": 0.89},
+                  {"time_us": 266667, "value": 2.92},
+                  {"time_us": 300000, "value": 4.92},
+                  {"time_us": 333333, "value": 3.86},
+                  {"time_us": 400000, "value": 1.73},
+                  {"time_us": 500000, "value": 0.81},
+                  {"time_us": 700000, "value": 0.16},
+                  {"time_us": 766667, "value": 0.012}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.012},
+                  {"time_us": 133333, "value": 0.28},
+                  {"time_us": 200000, "value": 0.89},
+                  {"time_us": 266667, "value": 2.92},
+                  {"time_us": 300000, "value": 4.92},
+                  {"time_us": 333333, "value": 3.86},
+                  {"time_us": 400000, "value": 1.73},
+                  {"time_us": 500000, "value": 0.81},
+                  {"time_us": 700000, "value": 0.16},
+                  {"time_us": 766667, "value": 0.012}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.57},
+                  {"time_us": 300000, "value": 0.46},
+                  {"time_us": 766667, "value": 0.405}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.49},
+                  {"time_us": 300000, "value": 0.51},
+                  {"time_us": 766667, "value": 0.48}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "日印",
+      "clips": [
+        {"gap": "54f"},
+        {"file": "media/sunmark.png", "duration": "96f", "edit": {"clip": {"transform": {"x": -0.43, "y": 0}}}}
+      ]
+    },
+    {
+      "name": "片名",
+      "clips": [
+        {
+          "text": "潮生",
+          "at": "55f",
+          "duration": "95f",
+          "style": {
+            "font_size": 22,
+            "bold_width": 0.013,
+            "text_color": "#0B2A3F",
+            "letter_spacing": 0.115,
+            "alignment": "center"
+          },
+          "edit": {
+            "clip": {"transform": {"x": -0.43, "y": 0.32}},
+            "keyframes": {
+              "transform": {
+                "y": [
+                  {"time_us": 0, "value": 0.32},
+                  {"time_us": 200000, "value": 0.394},
+                  {"time_us": 360000, "value": 0.4}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "英文副题",
+      "srt": "title-fx.srt",
+      "style": {"font_size": 5.1, "bold_width": 0.008, "letter_spacing": 0.28, "text_color": "#102D40"},
+      "edit": {"clip": {"transform": {"x": -0.43, "y": 0.085}}}
+    },
+    {"name": "字幕衬底", "clips": [{"name": "海蓝渐隐", "file": "media/caption-shade.png", "duration": 5}]},
+    {
+      "name": "特效 · 碎金 A",
+      "clips": [
+        {
+          "name": "碎金 01",
+          "file": "media/fx-04-glints.png",
+          "at": "1f",
+          "duration": "15f",
+          "edit": {
+            "clip": {"transform": {"x": -0.395, "y": -0.164}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 100000, "value": 0.3796},
+                  {"time_us": 166667, "value": 0.73},
+                  {"time_us": 300000, "value": 0.365},
+                  {"time_us": 466667, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 100000, "value": 0.3796},
+                  {"time_us": 166667, "value": 0.73},
+                  {"time_us": 300000, "value": 0.365},
+                  {"time_us": 466667, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": -0.395},
+                  {"time_us": 166667, "value": -0.36},
+                  {"time_us": 466667, "value": -0.324}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.164},
+                  {"time_us": 166667, "value": -0.17},
+                  {"time_us": 466667, "value": -0.188}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 166667, "value": 0}, {"time_us": 466667, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 02",
+          "file": "media/fx-04-glints.png",
+          "at": "27f",
+          "duration": "13f",
+          "edit": {
+            "clip": {"transform": {"x": 0.125, "y": -0.224}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 66667, "value": 0.4056},
+                  {"time_us": 133333, "value": 0.78},
+                  {"time_us": 266667, "value": 0.39},
+                  {"time_us": 400000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 66667, "value": 0.4056},
+                  {"time_us": 133333, "value": 0.78},
+                  {"time_us": 266667, "value": 0.39},
+                  {"time_us": 400000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.125},
+                  {"time_us": 133333, "value": 0.16},
+                  {"time_us": 400000, "value": 0.196}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.224},
+                  {"time_us": 133333, "value": -0.23},
+                  {"time_us": 400000, "value": -0.248}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 133333, "value": 0}, {"time_us": 400000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 03",
+          "file": "media/fx-04-glints.png",
+          "at": "56f",
+          "duration": "24f",
+          "edit": {
+            "clip": {"transform": {"x": 0.655, "y": -0.614}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.4472},
+                  {"time_us": 266667, "value": 0.86},
+                  {"time_us": 466667, "value": 0.43},
+                  {"time_us": 766667, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.4472},
+                  {"time_us": 266667, "value": 0.86},
+                  {"time_us": 466667, "value": 0.43},
+                  {"time_us": 766667, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.655},
+                  {"time_us": 266667, "value": 0.69},
+                  {"time_us": 766667, "value": 0.726}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.614},
+                  {"time_us": 266667, "value": -0.62},
+                  {"time_us": 766667, "value": -0.638}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 266667, "value": 0}, {"time_us": 766667, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 04",
+          "file": "media/fx-04-glints.png",
+          "at": "84f",
+          "duration": "19f",
+          "edit": {
+            "clip": {"transform": {"x": 0.445, "y": -0.714}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.4264},
+                  {"time_us": 200000, "value": 0.82},
+                  {"time_us": 366667, "value": 0.41},
+                  {"time_us": 600000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.4264},
+                  {"time_us": 200000, "value": 0.82},
+                  {"time_us": 366667, "value": 0.41},
+                  {"time_us": 600000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.445},
+                  {"time_us": 200000, "value": 0.48},
+                  {"time_us": 600000, "value": 0.516}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.714},
+                  {"time_us": 200000, "value": -0.72},
+                  {"time_us": 600000, "value": -0.738}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 200000, "value": 0}, {"time_us": 600000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 05",
+          "file": "media/fx-04-glints.png",
+          "at": "105f",
+          "duration": "24f",
+          "edit": {
+            "clip": {"transform": {"x": 0.655, "y": -0.814}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.6448},
+                  {"time_us": 266667, "value": 1.24},
+                  {"time_us": 466667, "value": 0.62},
+                  {"time_us": 766667, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.6448},
+                  {"time_us": 266667, "value": 1.24},
+                  {"time_us": 466667, "value": 0.62},
+                  {"time_us": 766667, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.655},
+                  {"time_us": 266667, "value": 0.69},
+                  {"time_us": 766667, "value": 0.726}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.814},
+                  {"time_us": 266667, "value": -0.82},
+                  {"time_us": 766667, "value": -0.838}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 266667, "value": 0}, {"time_us": 766667, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 06",
+          "file": "media/fx-04-glints.png",
+          "at": "129f",
+          "duration": "20f",
+          "edit": {
+            "clip": {"transform": {"x": 0.545, "y": -0.584}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.3692},
+                  {"time_us": 233333, "value": 0.71},
+                  {"time_us": 400000, "value": 0.355},
+                  {"time_us": 633333, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.3692},
+                  {"time_us": 233333, "value": 0.71},
+                  {"time_us": 400000, "value": 0.355},
+                  {"time_us": 633333, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.545},
+                  {"time_us": 233333, "value": 0.58},
+                  {"time_us": 633333, "value": 0.616}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.584},
+                  {"time_us": 233333, "value": -0.59},
+                  {"time_us": 633333, "value": -0.608}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 233333, "value": 0}, {"time_us": 633333, "value": 4}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "特效 · 碎金 B",
+      "clips": [
+        {
+          "name": "碎金 07",
+          "file": "media/fx-04-glints.png",
+          "at": "7f",
+          "duration": "13f",
+          "edit": {
+            "clip": {"transform": {"x": 0.005, "y": 0.146}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 66667, "value": 0.2756},
+                  {"time_us": 133333, "value": 0.53},
+                  {"time_us": 266667, "value": 0.265},
+                  {"time_us": 400000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 66667, "value": 0.2756},
+                  {"time_us": 133333, "value": 0.53},
+                  {"time_us": 266667, "value": 0.265},
+                  {"time_us": 400000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.005},
+                  {"time_us": 133333, "value": 0.04},
+                  {"time_us": 400000, "value": 0.076}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.146},
+                  {"time_us": 133333, "value": 0.14},
+                  {"time_us": 400000, "value": 0.122}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 133333, "value": 0}, {"time_us": 400000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 08",
+          "file": "media/fx-04-glints.png",
+          "at": "62f",
+          "duration": "25f",
+          "edit": {
+            "clip": {"transform": {"x": 0.505, "y": -0.864}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.364},
+                  {"time_us": 266667, "value": 0.7},
+                  {"time_us": 500000, "value": 0.35},
+                  {"time_us": 800000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 200000, "value": 0.364},
+                  {"time_us": 266667, "value": 0.7},
+                  {"time_us": 500000, "value": 0.35},
+                  {"time_us": 800000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.505},
+                  {"time_us": 266667, "value": 0.54},
+                  {"time_us": 800000, "value": 0.576}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.864},
+                  {"time_us": 266667, "value": -0.87},
+                  {"time_us": 800000, "value": -0.888}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 266667, "value": 0}, {"time_us": 800000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 09",
+          "file": "media/fx-04-glints.png",
+          "at": "87f",
+          "duration": "21f",
+          "edit": {
+            "clip": {"transform": {"x": 0.745, "y": -0.804}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.494},
+                  {"time_us": 233333, "value": 0.95},
+                  {"time_us": 433333, "value": 0.475},
+                  {"time_us": 666667, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.494},
+                  {"time_us": 233333, "value": 0.95},
+                  {"time_us": 433333, "value": 0.475},
+                  {"time_us": 666667, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.745},
+                  {"time_us": 233333, "value": 0.78},
+                  {"time_us": 666667, "value": 0.816}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.804},
+                  {"time_us": 233333, "value": -0.81},
+                  {"time_us": 666667, "value": -0.828}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 233333, "value": 0}, {"time_us": 666667, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 10",
+          "file": "media/fx-04-glints.png",
+          "at": "108f",
+          "duration": "17f",
+          "edit": {
+            "clip": {"transform": {"x": 0.485, "y": -0.584}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3536},
+                  {"time_us": 200000, "value": 0.68},
+                  {"time_us": 333333, "value": 0.34},
+                  {"time_us": 533333, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3536},
+                  {"time_us": 200000, "value": 0.68},
+                  {"time_us": 333333, "value": 0.34},
+                  {"time_us": 533333, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.485},
+                  {"time_us": 200000, "value": 0.52},
+                  {"time_us": 533333, "value": 0.556}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.584},
+                  {"time_us": 200000, "value": -0.59},
+                  {"time_us": 533333, "value": -0.608}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 200000, "value": 0}, {"time_us": 533333, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 11",
+          "file": "media/fx-04-glints.png",
+          "at": "126f",
+          "duration": "20f",
+          "edit": {
+            "clip": {"transform": {"x": 0.795, "y": -0.684}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.3328},
+                  {"time_us": 233333, "value": 0.64},
+                  {"time_us": 400000, "value": 0.32},
+                  {"time_us": 633333, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 166667, "value": 0.3328},
+                  {"time_us": 233333, "value": 0.64},
+                  {"time_us": 400000, "value": 0.32},
+                  {"time_us": 633333, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.795},
+                  {"time_us": 233333, "value": 0.83},
+                  {"time_us": 633333, "value": 0.866}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.684},
+                  {"time_us": 233333, "value": -0.69},
+                  {"time_us": 633333, "value": -0.708}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 233333, "value": 0}, {"time_us": 633333, "value": 4}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "特效 · 碎金 C",
+      "clips": [
+        {
+          "name": "碎金 12",
+          "file": "media/fx-04-glints.png",
+          "at": "78f",
+          "duration": "16f",
+          "edit": {
+            "clip": {"transform": {"x": 0.685, "y": -0.964}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 100000, "value": 0.312},
+                  {"time_us": 166667, "value": 0.6},
+                  {"time_us": 333333, "value": 0.3},
+                  {"time_us": 500000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 100000, "value": 0.312},
+                  {"time_us": 166667, "value": 0.6},
+                  {"time_us": 333333, "value": 0.3},
+                  {"time_us": 500000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.685},
+                  {"time_us": 166667, "value": 0.72},
+                  {"time_us": 500000, "value": 0.756}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.964},
+                  {"time_us": 166667, "value": -0.97},
+                  {"time_us": 500000, "value": -0.988}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 166667, "value": 0}, {"time_us": 500000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 13",
+          "file": "media/fx-04-glints.png",
+          "at": "96f",
+          "duration": "19f",
+          "edit": {
+            "clip": {"transform": {"x": 0.365, "y": -0.544}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3536},
+                  {"time_us": 200000, "value": 0.68},
+                  {"time_us": 366667, "value": 0.34},
+                  {"time_us": 600000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3536},
+                  {"time_us": 200000, "value": 0.68},
+                  {"time_us": 366667, "value": 0.34},
+                  {"time_us": 600000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.365},
+                  {"time_us": 200000, "value": 0.4},
+                  {"time_us": 600000, "value": 0.436}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.544},
+                  {"time_us": 200000, "value": -0.55},
+                  {"time_us": 600000, "value": -0.568}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 200000, "value": 0}, {"time_us": 600000, "value": 4}]
+            }
+          }
+        },
+        {
+          "name": "碎金 14",
+          "file": "media/fx-04-glints.png",
+          "at": "117f",
+          "duration": "19f",
+          "edit": {
+            "clip": {"transform": {"x": 0.855, "y": -0.934}, "scale": {"x": 0.018, "y": 0.018}, "rotation": -8},
+            "keyframes": {
+              "scale": {
+                "x": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3796},
+                  {"time_us": 200000, "value": 0.73},
+                  {"time_us": 366667, "value": 0.365},
+                  {"time_us": 600000, "value": 0.018}
+                ],
+                "y": [
+                  {"time_us": 0, "value": 0.018},
+                  {"time_us": 133333, "value": 0.3796},
+                  {"time_us": 200000, "value": 0.73},
+                  {"time_us": 366667, "value": 0.365},
+                  {"time_us": 600000, "value": 0.018}
+                ]
+              },
+              "transform": {
+                "x": [
+                  {"time_us": 0, "value": 0.855},
+                  {"time_us": 200000, "value": 0.89},
+                  {"time_us": 600000, "value": 0.926}
+                ],
+                "y": [
+                  {"time_us": 0, "value": -0.934},
+                  {"time_us": 200000, "value": -0.94},
+                  {"time_us": 600000, "value": -0.958}
+                ]
+              },
+              "rotation": [{"time_us": 0, "value": -8}, {"time_us": 200000, "value": 0}, {"time_us": 600000, "value": 4}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "诗句字幕",
+      "srt": "poem.srt",
+      "style": {
+        "font_size": 8.8,
+        "text_color": "#FFF4D8",
+        "bold_width": 0.013,
+        "letter_spacing": 0.08,
+        "alignment": "center",
+        "border": {"mode": "outer", "width": 0.059, "color": "#082536", "opacity": 0.96},
+        "shadow": {"color": "#06121F", "opacity": 0.78, "distance": 5, "angle": -65, "smoothing": 0.36}
+      },
+      "edit": {
+        "clip": {"transform": {"x": 0, "y": -0.765}},
+        "keyframes": {
+          "transform": {
+            "y": [
+              {"time_us": 0, "value": -0.765},
+              {"time_us": 100000, "value": -0.726},
+              {"time_us": 200000, "value": -0.72}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "音乐",
+      "kind": "Audio",
+      "clips": [{"file": "media/score.wav", "edit": {"volume": 0.94, "fade_in_us": 16000, "fade_out_us": 520000}}]
+    },
+    {
+      "name": "海浪",
+      "kind": "Audio",
+      "clips": [
+        {
+          "file": "media/shore.wav",
+          "edit": {
+            "fade_in_us": 100000,
+            "fade_out_us": 500000,
+            "keyframes": {
+              "volume": [
+                {"time_us": 0, "value": 0.63},
+                {"time_us": 700000, "value": 0.75},
+                {"time_us": 1600000, "value": 0.4},
+                {"time_us": 2900000, "value": 0.79},
+                {"time_us": 4800000, "value": 0.48}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

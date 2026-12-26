@@ -1,0 +1,32 @@
+{
+  "name": "潮生 · 章节卡",
+  "canvas": {"width": 1920, "height": 1080, "ratio": "16:9"},
+  "fps": 30,
+  "tracks": [
+    {
+      "name": "日印",
+      "clips": [
+        {"file": "media/sunmark.png", "duration": "90f",
+         "edit": {"clip": {"transform": {"y": -0.31}}}}
+      ]
+    },
+    {
+      "name": "片名",
+      "clips": [
+        {"text": "潮生", "at": "3f", "duration": "87f",
+         "style": {"font_size": 22, "bold_width": 0.01, "letter_spacing": 0.12, "text_color": "#FFF0D7"},
+         "edit": {"clip": {"transform": {"y": -0.02}}, "keyframes": {
+           "transform": {"y": [{"time_us": 0, "value": -0.02}, {"time_us": 300000, "value": 0.08}]}
+         }}}
+      ]
+    },
+    {
+      "name": "副题",
+      "clips": [
+        {"text": "FIRST TIDE", "at": "12f", "duration": "78f",
+         "style": {"font_size": 5.3, "letter_spacing": 0.28, "text_color": "#F5A96E"},
+         "edit": {"clip": {"transform": {"y": -0.21}}}}
+      ]
+    }
+  ]
+}

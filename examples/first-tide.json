@@ -1,0 +1,65 @@
+{
+  "name": "潮生 · FIRST TIDE",
+  "fps": 25,
+  "canvas": {"width":1920, "height":1080, "ratio":"16:9"},
+  "cover": "media/dawn.png",
+  "tracks": [
+    {
+      "name": "镜头",
+      "clips": [
+        {"name":"01 潮线", "file":"media/wake.mp4", "in":0.08, "duration":"18f",
+         "markers":[{"at":0.08, "name":"浪起", "color":"CYAN"}]},
+        {"name":"02 破浪", "file":"media/bow.mp4", "in":0.10, "duration":1.26,
+         "edit":{"speed":1.5},
+         "markers":[{"at":0.52,"duration":0.24,"name":"船首扬起","color":"ORANGE"}]},
+        {"name":"03 日出", "file":"media/dawn.png", "duration":"86f",
+         "edit":{"clip":{"scale":{"x":1.06,"y":1.06}},
+                 "keyframes":{"scale":{
+                   "x":[{"time_us":0,"value":1.06},{"time_us":720000,"value":1.032},{"time_us":3400000,"value":1.008}],
+                   "y":[{"time_us":0,"value":1.06},{"time_us":720000,"value":1.032},{"time_us":3400000,"value":1.008}]}}}}
+      ]
+    },
+    {
+      "name": "飞鸟",
+      "clips": [
+        {"file":"media/swifts.png", "at":"39f","duration":"86f",
+         "edit":{"clip":{"transform":{"x":-0.09,"y":0}},
+                 "keyframes":{"transform":{
+                   "x":[{"time_us":0,"value":-0.09},{"time_us":3400000,"value":0.40}],
+                   "y":[{"time_us":0,"value":0},{"time_us":1600000,"value":0.14},{"time_us":3400000,"value":0.19}]},
+                   "rotation":[{"time_us":0,"value":-4},{"time_us":1700000,"value":3},{"time_us":3400000,"value":-2}]}}}
+      ]
+    },
+    {
+      "name": "日印",
+      "clips": [
+        {"gap":"39f"},
+        {"file":"media/sunmark.png", "duration":"86f", "edit":{"clip":{"transform":{"x":-0.43,"y":0}}}}
+      ]
+    },
+    {
+      "name":"片名",
+      "clips":[
+        {"text":"潮生","at":"42f","duration":"83f",
+         "style":{"font_size":22,"bold_width":0.013,"text_color":"#0B2A3F","letter_spacing":0.115,"alignment":"center"},
+         "edit":{"clip":{"transform":{"x":-0.43,"y":0.32}},
+                 "keyframes":{"transform":{"y":[{"time_us":0,"value":0.32},{"time_us":200000,"value":0.394},{"time_us":360000,"value":0.40}]}}}}
+      ]
+    },
+    {
+      "name":"英文字幕",
+      "srt":"title.srt",
+      "style":{"font_size":5.1,"bold_width":0.008,"letter_spacing":0.28,"text_color":"#102D40"},
+      "edit":{"clip":{"transform":{"x":-0.43,"y":0.12}}}
+    },
+    {
+      "name":"音乐","kind":"Audio",
+      "clips":[{"file":"media/score.wav","edit":{"volume":0.94,"fade_in_us":16000,"fade_out_us":520000}}]
+    },
+    {
+      "name":"海浪","kind":"Audio",
+      "clips":[{"file":"media/shore.wav","edit":{"fade_in_us":100000,"fade_out_us":500000,
+        "keyframes":{"volume":[{"time_us":0,"value":0.63},{"time_us":700000,"value":0.75},{"time_us":1560000,"value":0.40},{"time_us":2900000,"value":0.79},{"time_us":4800000,"value":0.48}]}}}]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><title>光屿 · 海报配色</title>
+<style>
+* {box-sizing:border-box}
+body{margin:0;background:#10151e;color:#f1f6fb;font:26px "PingFang SC",sans-serif;cursor:none}
+header,main,footer,.row,button {display:flex;align-items:center}
+header{justify-content:space-between;height:104px;padding:0 64px;border-bottom:1px solid #29313f}
+strong{font-size:32px;letter-spacing:2px}
+b{color:#9dffcd}
+small{font-size:22px;color:#9ca9bf;letter-spacing:2px}
+main{position:absolute;top:258px;left:160px;gap:86px}
+#art{position:relative;border-radius:14px;width:960px;height:540px;overflow:hidden;background:var(--sky);padding:40px;color:var(--sea)}
+.sun,.hill,.sea{position:absolute}
+.sun{width:256px;height:256px;top:58px;right:108px;background:var(--sun);border-radius:100%}
+.hill{width:1200px;height:680px;border-radius:50%;background:var(--hill);transform:rotate(16deg);left:-540px;top:236px}
+.back{left:140px;transform:rotate(-24deg);background:var(--sea)}
+.sea{top:352px;left:0;width:100%;height:200px;background:var(--sea)}
+.sea:after{display:block;content:"";border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:180px solid var(--sky);transform:skewX(-42deg);margin:-1px 0 0 540px;width:5px}
+h1{margin:4px 0;font:800 84px/1 Helvetica;letter-spacing:-4px}
+aside{width:540px;height:540px;padding:44px;border:2px solid #344052;border-radius:24px;background:#1b2230}
+h2{margin:0 0 30px;font-size:38px}
+button,.row{border:2px solid #374355;border-radius:14px;padding:0 26px;width:100%;height:94px;background:none;color:inherit;font:inherit;justify-content:space-between;margin:14px 0}
+button.active{border-color:#9dffcd;background:#20363a}
+i{width:174px;height:40px;border-radius:8px}
+#export{background:#9dffcd;justify-content:center;color:#13281f;font-weight:700;margin-top:30px;height:88px}
+#saved{color:#9dffcd;visibility:hidden;text-align:center;font-size:23px}
+footer{position:absolute;bottom:0;padding:32px 64px;gap:24px}
+footer div{height:12px;width:100px;background:#374355;border-radius:10px}
+#cursor,#ring{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px #0006)}
+#ring{border:5px solid white;border-radius:99px;width:72px;height:72px;transform:translate(-50%,-50%);display:none}
+</style>
+<header><strong><b>◒</b> 光屿　<small>色彩工作室</small></strong><small>海报设计　 /　海岸线</small></header>
+<main>
+<section id="art"><div class="sun"></div><div class="hill back"></div><div class="hill"></div><div class="sea"></div>
+<h1>Coastline</h1>北纬 30°　/　海岸线</section>
+<aside id="themes"><h2>选择配色</h2>
+<button>晨雾<i></i></button><button>落日<i></i></button><button>暮蓝<i></i></button>
+</aside>
+<aside id="output" hidden><h2>导出设置</h2>
+<div class="row"><small>格式</small>PNG</div>
+<div class="row"><small>尺寸</small>1920 × 1080</div>
+<button id="export">导出</button><div id="saved">已导出　海岸线.png</div>
+</aside>
+</main>
+<footer><div style="background:#9dffcd"></div><div id="step"></div><small id="chapter">01　挑选色彩</small></footer>
+<div id="ring"></div><svg id="cursor" width="38" height="48"><path d="M3 3 L4 38 L14 29 L22 45 L30 41 L22 26 L35 26 Z" fill="white" stroke="#0d1420" stroke-width="3" stroke-linejoin="round"/></svg>
+<script>
+const palettes = [
+  ['#e7ebda','#e3bd62','#7baca2','#234151'],
+  ['#ffda9f','#fa583d','#ec804d','#433348'],
+  ['#9fb2e7','#f5f5df','#4260a8','#1f2c5b']
+]
+const buttons = [...themes.querySelectorAll('button')]
+buttons.forEach((button,i)=>{
+  button.querySelector('i').style.background = 'linear-gradient(90deg,' + palettes[i].map((c,j)=>c+' '+j*25+'% '+(j+1)*25+'%').join(',')+')'
+  button.onclick = ()=>{
+    buttons.forEach(b=>b.classList.toggle('active', b===button))
+    palettes[i].forEach((c,j)=>art.style.setProperty('--'+['sky','sun','hill','sea'][j], c))
+  }
+})
+buttons[0].click()
+function nextChapter(){
+  themes.hidden=true
+  output.hidden=false
+  step.style.background='#9dffcd'
+  chapter.textContent='02　导出海报'
+}
+document.getElementById('export').onclick=()=>{
+  const link=document.createElement('a')
+  const canvas=document.createElement('canvas')
+  canvas.width=1920
+  canvas.height=1080
+  const ctx=canvas.getContext('2d')
+  ctx.scale(2,2)
+  const [sky,sun,hill,sea]=palettes[buttons.findIndex(b=>b.classList.contains('active'))]
+  ctx.fillStyle=sky
+  ctx.fillRect(0,0,960,540)
+  function ellipse(x,y,rx,ry,angle,color){
+    ctx.fillStyle=color
+    ctx.beginPath()
+    ctx.ellipse(x,y,rx,ry,angle,0,2*Math.PI)
+    ctx.fill()
+  }
+  ellipse(724,186,128,128,0,sun)
+  ellipse(740,576,600,340,-.42,sea)
+  ellipse(60,576,600,340,.28,hill)
+  ctx.fillStyle=sea
+  ctx.fillRect(0,352,960,200)
+  ctx.font='800 84px Helvetica'
+  ctx.fillText('Coastline',40,110)
+  ctx.font='26px sans-serif'
+  ctx.fillText('北纬 30°　/　海岸线',40,162)
+  ctx.fillStyle=sky
+  ctx.beginPath()
+  ctx.moveTo(742,352)
+  ctx.lineTo(455,540)
+  ctx.lineTo(710,540)
+  ctx.fill()
+  link.href=canvas.toDataURL()
+  link.download='海岸线.png'
+  link.click()
+  saved.style.visibility='visible'
+}
+</script>
+</html>

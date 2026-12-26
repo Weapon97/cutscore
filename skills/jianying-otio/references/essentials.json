@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0",
+  "slots": {
+    "caption": "字幕",
+    "title_in": "标题入场",
+    "focus": "局部强调",
+    "transition": "转场",
+    "filter": "滤镜",
+    "emphasis": "重点字幕",
+    "emphasis_in": "重点入场",
+    "title_out": "标题退场",
+    "font": "标题字体",
+    "effect": "背景特效",
+    "sticker": "贴纸"
+  },
+  "source": {
+    "native_status": {
+      "otio_import_tested": true,
+      "cache_is_vip": false,
+      "source": "https://github.com/GuanYixuan/pyJianYingDraft/tree/1e228479dda361e312e85f6037002346cf6dca9a/pyJianYingDraft/metadata",
+      "note": "实测依据为剪映本地导出画面（1920×1080，30 fps）。direct_rendered 表示导入后无需在剪映重设就有预期效果。只复用通过项的 otio_resource；cache 和 pyJianYingDraft 用于核对来源，不要混用 ID。其他版本和账号需确认可用性。",
+      "client": "剪映专业版 12.0.0 · macOS",
+      "test_draft": "潮生 · 原生十二项"
+    },
+    "caption_usage": "把所选预设中的 style、edit 用于 SRT 轨道或单个 text 片段。口播白字用于连续对白，重点黄字用于独立短句，深底白字用于复杂背景。已有位置与关键帧按项目保留。"
+  },
+  "resources": [
+    {
+      "id": "FX002",
+      "version": 1,
+      "name": "移动放大镜",
+      "category": "effect",
+      "implementation": "composite",
+      "slots": [
+        "focus"
+      ],
+      "tags": [
+        "极简科技",
+        "录屏",
+        "教程",
+        "按钮",
+        "局部强调"
+      ],
+      "suitable_for": [
+        "带观众从当前操作移到关键按钮，停稳后再点击。"
+      ],
+      "avoid_for": [
+        "普通点击、快速切镜或目标不明确时"
+      ],
+      "recommended_duration_s": 2,
+      "preview": {
+        "file": "evidence/First-Tide-Lens.mp4",
+        "start_s": 8.5,
+        "end_s": 10.5,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "每帧采样，连续原生片段模拟移动。60 帧有 60 个水平位置；停留段自动合并。不是自动跟踪。"
+      },
+      "membership": "unknown",
+      "params": {
+        "size": {
+          "label": "镜径",
+          "default": 0.2,
+          "min": 0.08,
+          "max": 0.35,
+          "step": 0.01,
+          "unit": ""
+        },
+        "intensity": {
+          "label": "放大强度",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        }
+      },
+      "recipe": {
+        "base_id": "FX001",
+        "controls": "effect_keyframes",
+        "step_frames": 1
+      },
+      "comparisons": [
+        {
+          "file": "evidence/First-Tide-Ramps.mp4",
+          "start_s": 1,
+          "end_s": 6,
+          "source": "client_export",
+          "label": "镜径渐变"
+        },
+        {
+          "file": "evidence/First-Tide-Ramps.mp4",
+          "start_s": 6,
+          "end_s": 11,
+          "source": "client_export",
+          "label": "倍率渐变"
+        }
+      ]
+    },
+    {
+      "id": "S003",
+      "version": 1,
+      "name": "深底白字",
+      "category": "caption",
+      "implementation": "style",
+      "slots": [
+        "caption",
+        "emphasis"
+      ],
+      "tags": [
+        "极简科技",
+        "教程",
+        "录屏"
+      ],
+      "suitable_for": [
+        "软件教程、复杂背景上的说明。"
+      ],
+      "avoid_for": [
+        "底部有重要按钮，且无法移开字幕时"
+      ],
+      "recommended_duration_s": 2,
+      "preview": {
+        "file": "web/public/previews/S003.jpg",
+        "source": "local",
+        "start_s": 0,
+        "end_s": 2
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "《光屿》直接导出的 5 条字幕均为深底白字，文字可在剪映中编辑。样张为本地排版，字体与行高以客户端为准。"
+      },
+      "membership": "unknown",
+      "params": {
+        "font_size": {
+          "label": "字号",
+          "default": 7.6,
+          "min": 4,
+          "max": 16,
+          "step": 0.1,
+          "unit": "pt"
+        }
+      },
+      "recipe": {
+        "style": {
+          "font_size": 7.6,
+          "text_color": "#FFFFFF",
+          "bold_width": 0.008,
+          "alignment": "center",
+          "background": {
+            "color": "#101820",
+            "opacity": 0.78,
+            "style": "wrap_line",
+            "round_radius": 0.16,
+            "width": 0.16,
+            "height": 0.14
+          }
+        },
+        "edit": {
+          "clip": {
+            "transform": {
+              "x": 0,
+              "y": -0.7
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "A001",
+      "version": 1,
+      "name": "渐显",
+      "category": "animation",
+      "implementation": "native",
+      "slots": [
+        "title_in",
+        "emphasis_in"
+      ],
+      "tags": [
+        "极简科技",
+        "电影叙事",
+        "标题"
+      ],
+      "suitable_for": [
+        "让片名或人物名平缓出现。"
+      ],
+      "avoid_for": [
+        "一闪而过的文字"
+      ],
+      "recommended_duration_s": 0.6,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 10,
+        "end_s": 12,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "10–11.5 秒，天边初亮由淡变实。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724916044072227332",
+          "effect_id": "6724916044072227332",
+          "third_resource_id": "6724916044072227332"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724916044072227332",
+          "effect_id": "1644304"
+        }
+      },
+      "type": "in",
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724916044072227332",
+        "name": "渐显",
+        "panel_id": "text",
+        "resource_id": "6724916044072227332",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "TR002",
+      "version": 1,
+      "name": "推近",
+      "category": "transition",
+      "implementation": "native",
+      "slots": [
+        "transition"
+      ],
+      "tags": [
+        "极简科技",
+        "章节",
+        "教程"
+      ],
+      "suitable_for": [
+        "从全景切到同一主体的细节。"
+      ],
+      "avoid_for": [
+        "同一章节反复使用"
+      ],
+      "recommended_duration_s": 0.4,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 7,
+        "end_s": 9,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "8 秒，放大并产生径向动感模糊（1 秒）。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.4,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724226861666144779",
+          "effect_id": "6724226861666144779",
+          "third_resource_id": "6724226861666144779"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724226861666144779",
+          "effect_id": "359359"
+        }
+      },
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724226861666144779",
+        "panel_id": "transition",
+        "resource_id": "6724226861666144779",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "S001",
+      "version": 1,
+      "name": "口播白字",
+      "category": "caption",
+      "implementation": "style",
+      "slots": [
+        "caption",
+        "emphasis"
+      ],
+      "tags": [
+        "知识口播",
+        "极简科技",
+        "对白"
+      ],
+      "suitable_for": [
+        "连续讲解，描边保证浅色背景上的可读性。"
+      ],
+      "avoid_for": [
+        "需要大面积遮挡背景时"
+      ],
+      "recommended_duration_s": 2,
+      "preview": {
+        "file": "web/public/previews/S001.jpg",
+        "source": "local",
+        "start_s": 0,
+        "end_s": 2
+      },
+      "verification": {
+        "status": "unverified",
+        "client": null,
+        "os": null,
+        "note": "样张为本地排版，导入后字体与行高以客户端为准。"
+      },
+      "membership": "unknown",
+      "params": {
+        "font_size": {
+          "label": "字号",
+          "default": 7.6,
+          "min": 4,
+          "max": 16,
+          "step": 0.1,
+          "unit": "pt"
+        }
+      },
+      "recipe": {
+        "style": {
+          "font_size": 7.6,
+          "text_color": "#FFFFFF",
+          "bold_width": 0.009,
+          "alignment": "center",
+          "border": {
+            "color": "#10151D",
+            "width": 0.065,
+            "mode": "outer"
+          }
+        },
+        "edit": {
+          "clip": {
+            "transform": {
+              "x": 0,
+              "y": -0.7
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S002",
+      "version": 1,
+      "name": "重点黄字",
+      "category": "caption",
+      "implementation": "style",
+      "slots": [
+        "caption",
+        "emphasis"
+      ],
+      "tags": [
+        "知识口播",
+        "结论",
+        "数字"
+      ],
+      "suitable_for": [
+        "独立结论或关键数字。"
+      ],
+      "avoid_for": [
+        "整段对白反复强调"
+      ],
+      "recommended_duration_s": 2,
+      "preview": {
+        "file": "web/public/previews/S002.jpg",
+        "source": "local",
+        "start_s": 0,
+        "end_s": 2
+      },
+      "verification": {
+        "status": "unverified",
+        "client": null,
+        "os": null,
+        "note": "样张为本地排版，导入后字体与行高以客户端为准。"
+      },
+      "membership": "unknown",
+      "params": {
+        "font_size": {
+          "label": "字号",
+          "default": 9,
+          "min": 4,
+          "max": 16,
+          "step": 0.1,
+          "unit": "pt"
+        }
+      },
+      "recipe": {
+        "style": {
+          "font_size": 9,
+          "text_color": "#FFDA52",
+          "bold_width": 0.015,
+          "alignment": "center",
+          "border": {
+            "color": "#10151D",
+            "width": 0.08,
+            "mode": "outer"
+          }
+        },
+        "edit": {
+          "clip": {
+            "transform": {
+              "x": 0,
+              "y": -0.61
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "FX001",
+      "version": 1,
+      "name": "放大镜",
+      "category": "effect",
+      "implementation": "native",
+      "slots": [
+        "focus"
+      ],
+      "tags": [
+        "极简科技",
+        "局部强调",
+        "教程"
+      ],
+      "suitable_for": [
+        "录屏教程中突出按钮或局部数字。"
+      ],
+      "avoid_for": [
+        "目标快速移动时"
+      ],
+      "recommended_duration_s": 1.8,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 25,
+        "end_s": 28,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "25.6–27.4 秒，圆形区域内帆和船身放大，圈外保持原样。"
+      },
+      "membership": "unknown",
+      "params": {
+        "size": {
+          "label": "镜径",
+          "default": 0.2,
+          "min": 0.08,
+          "max": 0.35,
+          "step": 0.01,
+          "unit": ""
+        },
+        "intensity": {
+          "label": "放大强度",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "7399492805992729908",
+          "effect_id": "7399492805992729908",
+          "third_resource_id": "7051836120224502308"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "7051836120224502308",
+          "effect_id": "1520514"
+        }
+      },
+      "direct_rendered": true,
+      "motion_observation": "《潮生 · 放大镜移动测试》以 size=0.2、x=0.2→0.8、y=0.5→0.4→0.5 分段移动。30 fps 下分别每 24、3、1 帧更新，共 240 帧均有圆镜；逐帧组有 60 个不同水平位置。",
+      "ramp_observation": "《潮生 · 三项渐变实测》1–6 秒：intensity=1，size 从 0.08 升到 0.35 再返回，镜框外径约 185 → 809 → 185 px，镜内维持约 2 倍。6–11 秒：size=0.32，intensity（剪映面板「远近」）从 0 升到 1 再返回，镜内约 1 → 2 → 1 倍，外径约 740 px，强度为 0 时仍有镜框。",
+      "keyframe_params": {
+        "size": {
+          "name": "effects_adjust_size",
+          "default_value": 0.5
+        },
+        "x": {
+          "name": "effects_adjust_horizontal_shift",
+          "default_value": 0.5
+        },
+        "y": {
+          "name": "effects_adjust_vertical_shift",
+          "default_value": 0.5
+        },
+        "intensity": {
+          "name": "effects_adjust_intensity",
+          "default_value": 1.0
+        }
+      },
+      "otio_resource": {
+        "adjust_params": [
+          {
+            "default_value": 0.5,
+            "name": "effects_adjust_size",
+            "value": 0.56
+          }
+        ],
+        "effect_id": "7399492805992729908",
+        "panel_id": "effects2",
+        "resource_id": "7399492805992729908",
+        "source_platform": 1
+      },
+      "plan_alias": "放大镜",
+      "comparisons": [
+        {
+          "file": "evidence/First-Tide-Ramps.mp4",
+          "start_s": 1,
+          "end_s": 6,
+          "source": "client_export",
+          "label": "镜径渐变"
+        },
+        {
+          "file": "evidence/First-Tide-Ramps.mp4",
+          "start_s": 6,
+          "end_s": 11,
+          "source": "client_export",
+          "label": "倍率渐变"
+        }
+      ]
+    },
+    {
+      "id": "FX003",
+      "version": 1,
+      "name": "模糊",
+      "category": "effect",
+      "implementation": "native",
+      "slots": [
+        "effect"
+      ],
+      "tags": [
+        "背景",
+        "电影叙事",
+        "虚化"
+      ],
+      "suitable_for": [
+        "压低背景细节，让前景标题更清楚。"
+      ],
+      "avoid_for": [
+        "需要辨认背景操作时"
+      ],
+      "recommended_duration_s": 1.8,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 22,
+        "end_s": 25,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "22.6–24.4 秒，帆和船体边缘变模糊，结束后恢复清晰。"
+      },
+      "membership": "unknown",
+      "params": {
+        "blur": {
+          "label": "模糊",
+          "default": 0.65,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "7399495140399746304",
+          "effect_id": "7399495140399746304",
+          "third_resource_id": "6739752823140913675"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6739752823140913675",
+          "effect_id": "634025"
+        }
+      },
+      "direct_rendered": true,
+      "ramp_observation": "《潮生 · 三项渐变实测》11–16 秒：blur 从 0 升到 1 再回到 0。底图边缘对比度（亮度间隔 4 px）约为起点的 100% → 6% → 100%，上层字幕保持清晰。",
+      "keyframe_params": {
+        "blur": {
+          "name": "effects_adjust_blur",
+          "default_value": 0.5
+        }
+      },
+      "otio_resource": {
+        "adjust_params": [
+          {
+            "default_value": 0.5,
+            "name": "effects_adjust_blur",
+            "value": 0.65
+          }
+        ],
+        "effect_id": "7399495140399746304",
+        "panel_id": "effects2",
+        "resource_id": "7399495140399746304",
+        "source_platform": 1
+      },
+      "plan_alias": "模糊",
+      "comparisons": [
+        {
+          "file": "evidence/First-Tide-Ramps.mp4",
+          "start_s": 11,
+          "end_s": 16,
+          "source": "client_export",
+          "label": "模糊渐变"
+        }
+      ]
+    },
+    {
+      "id": "A002",
+      "version": 1,
+      "name": "渐隐",
+      "category": "animation",
+      "implementation": "native",
+      "slots": [
+        "title_out"
+      ],
+      "tags": [
+        "电影叙事",
+        "收尾"
+      ],
+      "suitable_for": [
+        "让章节标题随画面收尾。"
+      ],
+      "avoid_for": [
+        "下一句紧跟的对白"
+      ],
+      "recommended_duration_s": 0.6,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 12,
+        "end_s": 14,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "12.5–14 秒，夜色渐远由实变淡。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724919382104871427",
+          "effect_id": "6724919382104871427",
+          "third_resource_id": "6724919382104871427"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724919382104871427",
+          "effect_id": "1644600"
+        }
+      },
+      "type": "out",
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724919382104871427",
+        "name": "渐隐",
+        "panel_id": "text",
+        "resource_id": "6724919382104871427",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "A003",
+      "version": 1,
+      "name": "打字机 I",
+      "category": "animation",
+      "implementation": "native",
+      "slots": [
+        "title_in",
+        "emphasis_in"
+      ],
+      "tags": [
+        "知识口播",
+        "问题"
+      ],
+      "suitable_for": [
+        "逐字提出一个短问题。"
+      ],
+      "avoid_for": [
+        "长段落和同步字幕"
+      ],
+      "recommended_duration_s": 1.6,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 14,
+        "end_s": 16,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "14–15.6 秒，风从海上来逐字出现。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 1.6,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724920249654710791",
+          "effect_id": "6724920249654710791",
+          "third_resource_id": "6724920249654710791"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724920249654710791",
+          "effect_id": "1644275"
+        }
+      },
+      "type": "in",
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724920249654710791",
+        "name": "打字机 I",
+        "panel_id": "text",
+        "resource_id": "6724920249654710791",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "A004",
+      "version": 1,
+      "name": "弹入",
+      "category": "animation",
+      "implementation": "native",
+      "slots": [
+        "emphasis_in",
+        "title_in"
+      ],
+      "tags": [
+        "知识口播",
+        "数字",
+        "重点"
+      ],
+      "suitable_for": [
+        "强调一个数字或短关键词。"
+      ],
+      "avoid_for": [
+        "每行字幕都加动画"
+      ],
+      "recommended_duration_s": 0.4,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 16,
+        "end_s": 18,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "16–17 秒，起航！由小放大后回弹。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.4,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6887482184844710413",
+          "effect_id": "6887482184844710413",
+          "third_resource_id": "6887482184844710413"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6887482184844710413",
+          "effect_id": "1644313"
+        }
+      },
+      "type": "in",
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6887482184844710413",
+        "name": "弹入",
+        "panel_id": "text",
+        "resource_id": "6887482184844710413",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "T001",
+      "version": 1,
+      "name": "抖音美好体",
+      "category": "font",
+      "implementation": "native",
+      "slots": [
+        "font"
+      ],
+      "tags": [
+        "知识口播",
+        "标题"
+      ],
+      "suitable_for": [
+        "短视频主标题或口播提示。"
+      ],
+      "avoid_for": [
+        "大段正文"
+      ],
+      "recommended_duration_s": 3,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 18,
+        "end_s": 22,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "18–22 秒，潮生 07 中排，剪映字体框与字形均已核对。"
+      },
+      "membership": "unknown",
+      "params": {},
+      "provenance": {
+        "cache": {
+          "id": "7244518590332801592",
+          "effect_id": "7244518590332801592",
+          "third_resource_id": "7244518590332801592"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "7244518590332801592",
+          "effect_id": "15332487"
+        }
+      },
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "7244518590332801592",
+        "name": "抖音美好体",
+        "panel_id": "fonts",
+        "resource_id": "7244518590332801592",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "T002",
+      "version": 1,
+      "name": "优设标题黑",
+      "category": "font",
+      "implementation": "native",
+      "slots": [
+        "font"
+      ],
+      "tags": [
+        "极简科技",
+        "标题"
+      ],
+      "suitable_for": [
+        "章节卡、封面大字。"
+      ],
+      "avoid_for": [
+        "小字号密排"
+      ],
+      "recommended_duration_s": 3,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 18,
+        "end_s": 22,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "18–22 秒，潮生 07 下排，剪映字体框与字形均已核对。"
+      },
+      "membership": "unknown",
+      "params": {},
+      "provenance": {
+        "cache": {
+          "id": "7068207165277737502",
+          "effect_id": "7068207165277737502",
+          "third_resource_id": "7068207165277737502"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "7068207165277737502",
+          "effect_id": "1588336"
+        }
+      },
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "7068207165277737502",
+        "name": "优设标题黑",
+        "panel_id": "fonts",
+        "resource_id": "7068207165277737502",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "TR001",
+      "version": 1,
+      "name": "闪黑",
+      "category": "transition",
+      "implementation": "native",
+      "slots": [
+        "transition"
+      ],
+      "tags": [
+        "电影叙事",
+        "章节"
+      ],
+      "suitable_for": [
+        "一段讲完、进入下一章。"
+      ],
+      "avoid_for": [
+        "连续对话中间"
+      ],
+      "recommended_duration_s": 0.6,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 3,
+        "end_s": 5,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "4 秒，画面变暗至黑再恢复（0.6 秒）。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724239388189921806",
+          "effect_id": "6724239388189921806",
+          "third_resource_id": "6724239388189921806"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724239388189921806",
+          "effect_id": "321493"
+        }
+      },
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724239388189921806",
+        "panel_id": "transition",
+        "resource_id": "6724239388189921806",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "TR003",
+      "version": 1,
+      "name": "闪白",
+      "category": "transition",
+      "implementation": "native",
+      "slots": [
+        "transition"
+      ],
+      "tags": [
+        "揭晓",
+        "节奏"
+      ],
+      "suitable_for": [
+        "只在节奏重音或揭晓瞬间用一次。"
+      ],
+      "avoid_for": [
+        "高频切换或对闪光敏感的观众"
+      ],
+      "recommended_duration_s": 0.6,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 5,
+        "end_s": 7,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "verified",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "6 秒，画面变亮至白再恢复（0.6 秒）。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724845376098013708",
+          "effect_id": "6724845376098013708",
+          "third_resource_id": "6724845376098013708"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724845376098013708",
+          "effect_id": "322575"
+        }
+      },
+      "direct_rendered": true,
+      "otio_resource": {
+        "effect_id": "6724845376098013708",
+        "panel_id": "transition",
+        "resource_id": "6724845376098013708",
+        "source_platform": 1
+      }
+    },
+    {
+      "id": "TR004",
+      "version": 1,
+      "name": "叠化",
+      "category": "transition",
+      "implementation": "native",
+      "slots": [
+        "transition"
+      ],
+      "tags": [
+        "电影叙事",
+        "风景"
+      ],
+      "suitable_for": [
+        "同一地点切换时间，或衔接两段风景。"
+      ],
+      "avoid_for": [
+        "直接导入静图时"
+      ],
+      "recommended_duration_s": 0.8,
+      "preview": {
+        "file": "evidence/First-Tide-Native12-OTIO.mp4",
+        "start_s": 1,
+        "end_s": 3,
+        "source": "client_export"
+      },
+      "verification": {
+        "status": "failed",
+        "client": "剪映专业版 12.0.0",
+        "os": "macOS",
+        "note": "2 秒，两张静图之间的 0.8 秒转场显示图标但导出为硬切。在同一剪点从转场面板重新添加叠化，按提示补重复帧后，导出有 23 帧混合画面。"
+      },
+      "membership": "unknown",
+      "params": {
+        "duration_s": {
+          "label": "时长",
+          "default": 0.8,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": "秒"
+        }
+      },
+      "provenance": {
+        "cache": {
+          "id": "6724845717472416269",
+          "effect_id": "6724845717472416269",
+          "third_resource_id": "6724845717472416269"
+        },
+        "pyJianYingDraft": {
+          "resource_id": "6724845717472416269",
+          "effect_id": "322577"
+        }
+      },
+      "direct_rendered": false,
+      "comparisons": [
+        {
+          "file": "evidence/First-Tide-Native12.mp4",
+          "start_s": 1,
+          "end_s": 3,
+          "source": "manual",
+          "label": "补帧后叠化"
+        }
+      ]
+    }
+  ]
+}

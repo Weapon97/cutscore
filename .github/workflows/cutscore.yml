@@ -1,0 +1,100 @@
+name: CutScore
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['[vV][0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 构建与回归
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: 安装编排与浏览器测试依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          npm --prefix web ci
+      - name: 检查资源、类型并构建图鉴
+        run: npm --prefix web run build
+      - name: 校验版本标签
+        if: github.ref_type == 'tag'
+        run: test "${GITHUB_REF_NAME:1}" = "$(node -p "require('./web/package.json').version")"
+      - name: 测试 Skill 并对比实测工程
+        run: |
+          python3 -B tests/test_score.py
+          python3 -B tests/regression.py
+      - name: 验证桌面、移动端和三种交接方式
+        run: npm --prefix web test
+      - name: 打包静态版、本地版和独立 Skill
+        run: python3 -B tools/bundle.py
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: cutscore-bundles
+          path: out/bundles/*.zip
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: web/dist
+
+  pages:
+    name: 部署图鉴
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+  release:
+    name: 发布版本
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: cutscore-bundles
+          path: bundles
+      - name: 创建 GitHub Release 并附上三个安装包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "剪谱 CutScore $GITHUB_REF_NAME" --notes-file - \
+            bundles/cutscore-static.zip bundles/cutscore-local.zip bundles/jianying-otio.zip <<EOF
+          [在线选风格](https://weapon97.github.io/cutscore/) · [使用说明]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/USAGE.md)
+
+          - **cutscore-local.zip**：在本机保存个人剪谱，按名称交给 Agent。包含网页和 Skill。
+          - **jianying-otio.zip**：只安装 Skill，用本地素材生成可编辑的剪映 OTIOZ 工程。
+          - **cutscore-static.zip**：自行部署静态图鉴，预览、复制或下载方案。
+          EOF

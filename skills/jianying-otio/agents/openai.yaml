@@ -1,0 +1,4 @@
+interface:
+  display_name: "剪映 OTIO 草稿"
+  short_description: "按剪谱名称、JSON 或素材生成可编辑的剪映多轨 OTIOZ 草稿"
+  default_prompt: "用 $jianying-otio 把我的本地素材按分镜整理成可编辑的剪映草稿，保留剪辑清单并校验打包结果。"

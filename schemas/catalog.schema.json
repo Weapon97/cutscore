@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutscore.local/schemas/catalog.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "resources", "source", "slots"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "catalog_version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+$"},
+    "source": {"type": "object"},
+    "slots": {"type": "object", "additionalProperties": {"type": "string"}},
+    "resources": {"type": "array", "items": {"$ref": "resource.schema.json"}, "minItems": 1}
+  }
+}

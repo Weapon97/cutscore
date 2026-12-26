@@ -1,0 +1,15 @@
+{
+  "schema_version": 1, "catalog_version": "1.0",
+  "id": "F003", "name": "电影叙事",
+  "selection": {
+    "title_in": {"mode": "fixed", "id": "A001"},
+    "title_out": {"mode": "fixed", "id": "A002"},
+    "transition": {"mode": "fixed", "id": "TR001"},
+    "emphasis_in": {"mode": "off"},
+    "focus": {"mode": "off"},
+    "sticker": {"mode": "off"}
+  },
+  "policy": {"min_interval_s": 5, "emphasize": [], "transition_on": "ending", "animation_limit_s": 0.6},
+  "rules": ["片名渐显渐隐，镜头之间以硬切为主。", "仅在章节收束时闪黑，不加贴纸和连续动效。"],
+  "preview": {"file": "web/public/previews/F003.mp4", "source": "local", "start_s": 0, "end_s": 4, "label": "潮生 · 风过海面"}
+}

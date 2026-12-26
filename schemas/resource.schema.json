@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutscore.local/schemas/resource.schema.json",
+  "title": "CutScore 资源",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "name", "category", "implementation", "slots", "tags", "suitable_for", "avoid_for", "recommended_duration_s", "preview", "verification", "membership", "params"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]+[0-9]{3,}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"$ref": "#/$defs/text"},
+    "category": {"enum": ["caption", "animation", "transition", "effect", "font", "filter", "sticker"]},
+    "slots": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["caption", "emphasis", "emphasis_in", "title_in", "title_out", "font", "transition", "focus", "effect", "filter", "sticker"]}},
+    "implementation": {"enum": ["native", "composite", "style"]},
+    "tags": {"$ref": "#/$defs/terms"},
+    "suitable_for": {"$ref": "#/$defs/terms"},
+    "avoid_for": {"$ref": "#/$defs/terms"},
+    "recommended_duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "preview": {"$ref": "#/$defs/preview"},
+    "comparisons": {"type": "array", "items": {"$ref": "#/$defs/preview"}},
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["status", "client", "os", "note"],
+      "properties": {
+        "status": {"enum": ["verified", "failed", "unverified"]},
+        "client": {"type": ["string", "null"]}, "os": {"type": ["string", "null"]},
+        "note": {"$ref": "#/$defs/text"}
+      }
+    },
+    "retired": {"type": "boolean"},
+    "membership": {"enum": ["unknown", "free", "paid"]},
+    "params": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["min", "max", "default", "step", "unit", "label"],
+        "properties": {
+          "min": {"type": "number"}, "max": {"type": "number"}, "default": {"type": "number"},
+          "step": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string"}, "label": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "recipe": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["base_id", "controls", "step_frames"],
+          "properties": {"base_id": {"type": "string", "pattern": "^FX[0-9]{3,}$"}, "controls": {"const": "effect_keyframes"}, "step_frames": {"type": "integer", "minimum": 1}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["style", "edit"],
+          "properties": {"style": {"type": "object"}, "edit": {"type": "object"}}
+        }
+      ]
+    },
+    "type": {"enum": ["in", "out"]},
+    "direct_rendered": {"type": "boolean"},
+    "otio_resource": {
+      "type": "object", "required": ["resource_id", "effect_id", "panel_id"],
+      "properties": {"resource_id": {"$ref": "#/$defs/text"}, "effect_id": {"$ref": "#/$defs/text"}, "panel_id": {"$ref": "#/$defs/text"}}
+    },
+    "keyframe_params": {"type": "object"},
+    "plan_alias": {"$ref": "#/$defs/text"},
+    "provenance": {"type": "object"},
+    "motion_observation": {"type": "string"},
+    "ramp_observation": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"implementation": {"const": "native"}}},
+      "then": {
+        "required": ["direct_rendered"],
+        "if": {"properties": {"direct_rendered": {"const": true}}},
+        "then": {"required": ["otio_resource"]}
+      },
+      "else": {"required": ["recipe"], "not": {"required": ["otio_resource"]}}
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "terms": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "preview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["file", "source", "start_s", "end_s"],
+      "properties": {
+        "file": {"$ref": "#/$defs/text"}, "source": {"enum": ["client_export", "manual", "local"]},
+        "start_s": {"type": "number", "minimum": 0}, "end_s": {"type": "number", "exclusiveMinimum": 0},
+        "label": {"type": "string"}
+      }
+    }
+  }
+}

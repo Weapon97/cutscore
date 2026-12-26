@@ -1,0 +1,794 @@
+{
+  "name": "潮生 · 原生十二项",
+  "fps": 30,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": "16:9"
+  },
+  "cover": "media/dawn.png",
+  "tracks": [
+    {
+      "name": "镜头与转场",
+      "clips": [
+        {
+          "file": "media/dawn.png",
+          "duration": 2
+        },
+        {
+          "transition": {
+            "resource_id": "6724845717472416269",
+            "effect_id": "6724845717472416269",
+            "source_platform": 1,
+            "panel_id": "transition"
+          },
+          "duration": 0.8
+        },
+        {
+          "file": "media/sail.png",
+          "duration": 2
+        },
+        {
+          "transition": {
+            "resource_id": "6724239388189921806",
+            "effect_id": "6724239388189921806",
+            "source_platform": 1,
+            "panel_id": "transition"
+          },
+          "duration": 0.6
+        },
+        {
+          "file": "media/wave.png",
+          "duration": 2
+        },
+        {
+          "transition": {
+            "resource_id": "6724845376098013708",
+            "effect_id": "6724845376098013708",
+            "source_platform": 1,
+            "panel_id": "transition"
+          },
+          "duration": 0.6
+        },
+        {
+          "file": "media/dawn.png",
+          "duration": 2
+        },
+        {
+          "transition": {
+            "resource_id": "6724226861666144779",
+            "effect_id": "6724226861666144779",
+            "source_platform": 1,
+            "panel_id": "transition"
+          },
+          "duration": 1.0
+        },
+        {
+          "file": "media/sail.png",
+          "duration": 2
+        },
+        {
+          "file": "media/dawn.png",
+          "duration": 12
+        },
+        {
+          "file": "media/sail.png",
+          "duration": 6
+        }
+      ]
+    },
+    {
+      "name": "全局画面特效",
+      "clips": [
+        {
+          "effect": {
+            "resource_id": "7399495140399746304",
+            "effect_id": "7399495140399746304",
+            "source_platform": 1,
+            "panel_id": "effects2",
+            "adjust_params": [
+              {
+                "name": "effects_adjust_blur",
+                "default_value": 0.5,
+                "value": 0.65
+              }
+            ]
+          },
+          "at": 22.6,
+          "duration": 1.8
+        },
+        {
+          "effect": {
+            "resource_id": "7399492805992729908",
+            "effect_id": "7399492805992729908",
+            "source_platform": 1,
+            "panel_id": "effects2",
+            "adjust_params": [
+              {
+                "name": "effects_adjust_size",
+                "default_value": 0.5,
+                "value": 0.56
+              }
+            ]
+          },
+          "at": 25.6,
+          "duration": 1.8
+        }
+      ]
+    },
+    {
+      "name": "原生字幕动画",
+      "clips": [
+        {
+          "text": "天边初亮",
+          "at": 10,
+          "duration": 2,
+          "style": {
+            "font_size": 15,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "bold_width": 0.009,
+            "letter_spacing": 0.055
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.37,
+                "y": 0.33
+              }
+            },
+            "animations": [
+              {
+                "type": "in",
+                "duration_us": 1500000,
+                "resource": {
+                  "resource_id": "6724916044072227332",
+                  "effect_id": "6724916044072227332",
+                  "source_platform": 1,
+                  "panel_id": "text",
+                  "name": "渐显"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "夜色渐远",
+          "at": 12,
+          "duration": 2,
+          "style": {
+            "font_size": 15,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "bold_width": 0.009,
+            "letter_spacing": 0.055
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.37,
+                "y": 0.33
+              }
+            },
+            "animations": [
+              {
+                "type": "out",
+                "duration_us": 1500000,
+                "resource": {
+                  "resource_id": "6724919382104871427",
+                  "effect_id": "6724919382104871427",
+                  "source_platform": 1,
+                  "panel_id": "text",
+                  "name": "渐隐"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "风从海上来",
+          "at": 14,
+          "duration": 2,
+          "style": {
+            "font_size": 15,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "bold_width": 0.009,
+            "letter_spacing": 0.055
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.37,
+                "y": 0.33
+              }
+            },
+            "animations": [
+              {
+                "type": "in",
+                "duration_us": 1600000,
+                "resource": {
+                  "resource_id": "6724920249654710791",
+                  "effect_id": "6724920249654710791",
+                  "source_platform": 1,
+                  "panel_id": "text",
+                  "name": "打字机 I"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "起航！",
+          "at": 16,
+          "duration": 2,
+          "style": {
+            "font_size": 15,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "bold_width": 0.009,
+            "letter_spacing": 0.055
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.37,
+                "y": 0.33
+              }
+            },
+            "animations": [
+              {
+                "type": "in",
+                "duration_us": 1000000,
+                "resource": {
+                  "resource_id": "6887482184844710413",
+                  "effect_id": "6887482184844710413",
+                  "source_platform": 1,
+                  "panel_id": "text",
+                  "name": "弹入"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "字样 · 默认字体",
+      "clips": [
+        {
+          "text": "潮生 07",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 12.5,
+            "text_color": "#102F43",
+            "alignment": "center"
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.145,
+                "y": 0.68
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "说明 · 默认字体",
+      "clips": [
+        {
+          "text": "默认字体",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 5.7,
+            "text_color": "#8E3523",
+            "alignment": "center",
+            "bold_width": 0.007
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.665,
+                "y": 0.68
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "字样 · 抖音美好体",
+      "clips": [
+        {
+          "text": "潮生 07",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 12.5,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "font": {
+              "resource_id": "7244518590332801592",
+              "effect_id": "7244518590332801592",
+              "source_platform": 1,
+              "panel_id": "fonts",
+              "name": "抖音美好体"
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.145,
+                "y": 0.34
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "说明 · 抖音美好体",
+      "clips": [
+        {
+          "text": "抖音美好体",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 5.7,
+            "text_color": "#8E3523",
+            "alignment": "center",
+            "bold_width": 0.007
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.665,
+                "y": 0.34
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "字样 · 优设标题黑",
+      "clips": [
+        {
+          "text": "潮生 07",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 12.5,
+            "text_color": "#102F43",
+            "alignment": "center",
+            "font": {
+              "resource_id": "7068207165277737502",
+              "effect_id": "7068207165277737502",
+              "source_platform": 1,
+              "panel_id": "fonts",
+              "name": "优设标题黑"
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.145,
+                "y": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "说明 · 优设标题黑",
+      "clips": [
+        {
+          "text": "优设标题黑",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 5.7,
+            "text_color": "#8E3523",
+            "alignment": "center",
+            "bold_width": 0.007
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": -0.665,
+                "y": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "项目索引",
+      "clips": [
+        {
+          "text": "潮生   /   原生资源试片",
+          "at": 0,
+          "duration": 1.0,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "01    转场   /   叠化",
+          "at": 1,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "02    转场   /   闪黑",
+          "at": 3,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "03    转场   /   闪白",
+          "at": 5,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "04    转场   /   推近",
+          "at": 7,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "文字动画   /   05 — 08",
+          "at": 9,
+          "duration": 1,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "05    字幕   /   渐显",
+          "at": 10,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "06    字幕   /   渐隐",
+          "at": 12,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "07    字幕   /   打字机 I",
+          "at": 14,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "08    字幕   /   弹入",
+          "at": 16,
+          "duration": 2,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "09 — 10    字体   /   同字同字号",
+          "at": 18,
+          "duration": 4,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "11    特效   /   模糊",
+          "at": 22,
+          "duration": 3,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        },
+        {
+          "text": "12    特效   /   放大镜",
+          "at": 25,
+          "duration": 3,
+          "style": {
+            "font_size": 6.6,
+            "text_color": "#FFFAED",
+            "alignment": "center",
+            "bold_width": 0.007,
+            "letter_spacing": 0.035,
+            "background": {
+              "enabled": true,
+              "style": "wrap_line",
+              "color": "#0B2233",
+              "opacity": 0.92,
+              "round_radius": 0.12,
+              "width": 0.21,
+              "height": 0.19
+            }
+          },
+          "edit": {
+            "clip": {
+              "transform": {
+                "x": 0,
+                "y": -0.78
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

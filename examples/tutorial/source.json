@@ -1,0 +1,18 @@
+{
+  "name": "光屿 · 导出海报",
+  "fps": 30,
+  "canvas": {"width": 1920, "height": 1080, "ratio": "16:9"},
+  "tracks": [
+    {"name": "录屏", "clips": [
+      {"file": "media/palette.mp4", "duration": "150f"},
+      {"file": "media/palette.mp4", "in": "150f", "duration": "210f"}
+    ]},
+    {"name": "标题", "clips": [
+      {"text": "给海报换一组配色", "duration": "75f", "style": {"font_size": 9, "text_color": "#F1F6FB"},
+       "edit": {"clip": {"transform": {"y": 0.67}}}},
+      {"text": "导出高清图片", "at": "150f", "duration": "72f", "style": {"font_size": 9, "text_color": "#F1F6FB"},
+       "edit": {"clip": {"transform": {"y": 0.67}}}}
+    ]},
+    {"name": "讲解", "srt": "tutorial.srt"}
+  ]
+}

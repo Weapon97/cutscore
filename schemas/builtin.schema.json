@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutscore.local/schemas/builtin.schema.json",
+  "title": "内置套装",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "catalog_version", "id", "name", "selection", "policy", "rules", "preview"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "catalog_version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+$"},
+    "id": {"type": "string", "pattern": "^F[0-9]{3,}$"},
+    "name": {"type": "string", "minLength": 1},
+    "selection": {"$ref": "score.schema.json#/$defs/selection"},
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["min_interval_s", "emphasize", "transition_on", "animation_limit_s"],
+      "properties": {
+        "min_interval_s": {"type": "number", "minimum": 0},
+        "emphasize": {"type": "array", "items": {"enum": ["key_action", "conclusion", "number"]}},
+        "transition_on": {"enum": ["chapter", "ending", "none"]},
+        "animation_limit_s": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "rules": {"$ref": "resource.schema.json#/$defs/terms"},
+    "preview": {"$ref": "resource.schema.json#/$defs/preview"}
+  }
+}

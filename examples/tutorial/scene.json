@@ -1,0 +1,9 @@
+{
+  "titles": ["标题"],
+  "captions": ["讲解"],
+  "cuts": [{"track": "录屏", "before": 1, "kind": "chapter"}],
+  "actions": [
+    {"kind": "click", "click_frame": 90},
+    {"kind": "key_action", "click_frame": 300, "from_px": [1318, 510], "target_px": [1476, 663], "travel_frames": 24}
+  ]
+}

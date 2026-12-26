@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0",
+  "name": "Mr7 科技教程",
+  "selection": {
+    "caption": {"mode": "fixed", "id": "S003"},
+    "title_in": {"mode": "fixed", "id": "A001"},
+    "focus": {"mode": "fixed", "id": "FX002", "params": {"size": 0.2}},
+    "filter": {"mode": "off"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1, "catalog_version": "1.0",
+  "id": "F002", "name": "知识口播",
+  "selection": {
+    "caption": {"mode": "fixed", "id": "S001"},
+    "emphasis": {"mode": "fixed", "id": "S002"},
+    "emphasis_in": {"mode": "fixed", "id": "A004"},
+    "transition": {"mode": "off"},
+    "focus": {"mode": "off"},
+    "sticker": {"mode": "off"}
+  },
+  "policy": {"min_interval_s": 2, "emphasize": ["conclusion", "number"], "transition_on": "none", "animation_limit_s": 0.4},
+  "rules": ["对白保持白字，不加转场。", "只让结论或数字弹入，至少间隔 2 秒。"],
+  "preview": {"file": "web/public/previews/F002.mp4", "source": "local", "start_s": 0, "end_s": 4, "label": "潮生 · 一秒有多少帧"}
+}

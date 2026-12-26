@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0",
+  "name": "Mr7 科技教程",
+  "base_preset": "F001",
+  "selection": {
+    "caption": {"mode": "fixed", "id": "S003"},
+    "title_in": {"mode": "fixed", "id": "A001"},
+    "transition": {"mode": "fixed", "id": "TR002"},
+    "focus": {"mode": "fixed", "id": "FX002", "params": {"size": 0.2}},
+    "filter": {"mode": "off"},
+    "sticker": {"mode": "auto"}
+  },
+  "rules": ["仅在章节切换时使用转场", "只强调关键操作，避免连续放大"]
+}

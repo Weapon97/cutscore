@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+
+# Local builds from the README; reference projects live in projects/.
+/out/
+/examples/*.otioz
+
+# Full-length First Tide originals and the packages that embed them stay local.
+/examples/media/
+/evidence/First-Tide-*.mp4
+/evidence/First-Tide-*.jpg
+/projects/First-Tide*.otioz
+*.cutscore.json
+
+# Web tooling
+/web/node_modules/
+/web/dist/
