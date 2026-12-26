@@ -74,7 +74,7 @@ try {
   assert((await page.locator('dialog').innerText()).includes('硬切'))
   await button('补帧后叠化').click()
   await page.waitForFunction(() => document.querySelector('dialog video')?.currentTime > 0)
-  assert.match(await page.locator('.meta').innerText(), /手动修正/)
+  assert(await page.getByRole('dialog').getByText(/^手动修正 · /).isVisible())
   await button('关闭').click()
   await page.locator('.brand').click()
   const slider = page.getByRole('slider')
