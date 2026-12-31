@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# Skip detached HEAD, e.g. while replaying commits during a rebase.
+git symbolic-ref -q HEAD >/dev/null || exit 0
+
+if ! git -c push.autoSetupRemote=true push; then
+    echo "自动推送失败，本地提交已保留。解决问题后请手动推送。" >&2
+    exit 1
+fi

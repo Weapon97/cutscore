@@ -183,6 +183,10 @@ python3 -B tools/bundle.py
 
 浏览器测试需要已安装 Chrome 和空闲的本机 4178 端口。测试使用临时共享目录，把网页导出、三路工程与截图放入 `out/acceptance-*/`。打包脚本把静态版、本地版及独立 Skill 放到 `out/bundles/`。
 
+### 提交后自动推送（可选）
+
+每次克隆后，执行 `git config --local core.hooksPath .githooks` 即可启用 [post-commit](.githooks/post-commit)。此后每次提交都会推送当前分支，新分支首次推送时会自动设置上游。推送失败时，本地提交仍会保留。
+
 ### 自动构建与发布
 
 [GitHub Actions](.github/workflows/cutscore.yml) 在 PR 中检查资源同步、构建网页、运行浏览器测试和工程回归。推送到 `main` 并通过检查后，自动部署 GitHub Pages。需要临时打包时，在 Actions → CutScore 选择 **Run workflow**，从 `cutscore-bundles` 取出三个 ZIP，不会更新线上站点。
